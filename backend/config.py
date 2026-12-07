@@ -9,7 +9,7 @@ def _flag(name, default="1"):
 
 
 class Config:
-SECRET_KEY = os.environ.get("SECRET_KEY", "CHANGE-ME-BEFORE-DEPLOYMENT")
+    SECRET_KEY = os.environ.get("SECRET_KEY", "CHANGE-ME-BEFORE-DEPLOYMENT")
     TOKEN_MAX_AGE = int(os.environ.get("TOKEN_MAX_AGE", 60 * 60 * 24 * 7))
     RESET_TOKEN_MAX_AGE = 60 * 60  # ساعة
     FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:5173")
@@ -28,7 +28,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "CHANGE-ME-BEFORE-DEPLOYMENT")
 
     ADMIN_NAME = os.environ.get("ADMIN_NAME", "مديرة المنصة")
     ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "admin@ashanik.local")
-   ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "CHANGE-ME-BEFORE-DEPLOYMENT")
+    ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "CHANGE-ME-BEFORE-DEPLOYMENT")
     REREVIEW_ON_EDIT = _flag("REREVIEW_ON_EDIT")
     SEED_DEMO_DATA = _flag("SEED_DEMO_DATA")
 

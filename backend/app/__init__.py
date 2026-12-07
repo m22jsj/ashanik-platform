@@ -23,7 +23,16 @@ def create_app(config_class=Config):
 
     @app.get("/uploads/<path:filename>")
     def uploads(filename):
-        return send_from_directory(app.config["UPLOAD_FOLDER"], filename)
+        from .models import FileBlob
+        from flask import Response
+        name = os.path.basename(filename)
+        blob = db.session.get(FileBlob, name)
+        if blob:
+            resp = Response(blob.data, mimetype=blob.mimetype)
+        else:
+            resp = send_from_directory(app.config["UPLOAD_FOLDER"], filename)
+        resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return resp
 
     @app.errorhandler(ApiError)
     def api_error(e):
@@ -56,7 +65,9 @@ def create_app(config_class=Config):
 
     with app.app_context():
         from .services.seed_service import seed
+        from .services.upload_service import import_disk_images
         db.create_all()
+        import_disk_images()
         seed()
 
     return app

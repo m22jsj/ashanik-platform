@@ -183,6 +183,15 @@ class ProductImage(db.Model):
     filename = db.Column(db.String(255), nullable=False)
 
 
+class FileBlob(db.Model):
+    """الصور تُخزَّن في قاعدة البيانات حتى تبقى بعد إعادة تشغيل الخادم."""
+    __tablename__ = "files"
+    name = db.Column(db.String(255), primary_key=True)
+    mimetype = db.Column(db.String(100), nullable=False)
+    data = db.Column(db.LargeBinary, nullable=False)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+
 class Favorite(db.Model):
     __tablename__ = "favorites"
     __table_args__ = (db.UniqueConstraint("user_id", "product_id", name="uq_favorite"),)
